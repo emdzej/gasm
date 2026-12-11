@@ -39,7 +39,7 @@ need no display or GPU.
 runs every suite above (plus `gen-abi.mjs --check`, the `gasm-host` unit tests
 and a build without the `window` feature) on `ubuntu-24.04`. The job
 `platforms` then takes the games built there and runs the determinism, network
-and asset tests on `windows-2022`, `macos-14` and `ubuntu-24.04-arm`. Every
+and asset tests on `windows-2022`, `macos-15` and `ubuntu-24.04-arm`. Every
 platform must match the same golden hashes, so the runners on Linux (x86_64,
 arm64), macOS and Windows are verified bit-identical. Every download the
 scripts make (toolchains, engine sources, ROMs) is pinned by SHA-256

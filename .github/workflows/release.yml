@@ -103,7 +103,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-14, platform: macos-universal }
+          - { os: macos-15, platform: macos-universal }
           # Linux binaries are built on 22.04 for its older glibc (they run on more
           # distributions); CI tests the same code on 24.04 x86_64 and arm64.
           - { os: ubuntu-22.04, platform: linux-x86_64 }
