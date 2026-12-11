@@ -18,8 +18,8 @@ eguidemo frames=120 presented=0 size=0x0 video_fnv32=ccbee56f audio_fnv32=811c9d
 fetchtest frames=18 presented=18 size=16x16 video_fnv32=2d05be23 audio_fnv32=811c9dc5 audio_frames=0 
 godot-hello2d frames=150 presented=0 size=0x0 video_fnv32=1ae03adc audio_fnv32=c3f9ea05 audio_frames=110250 
 godot-platformer frames=420 presented=0 size=0x0 video_fnv32=0abd7311 audio_fnv32=92402345 audio_frames=308700 
-godot-scene3d frames=300 presented=0 size=0x0 video_fnv32=e6e85db7 audio_fnv32=76260645 audio_frames=220500 
-godot-ui frames=90 presented=0 size=0x0 video_fnv32=dc830c6a audio_fnv32=03d5db85 audio_frames=66150 
+godot-scene3d frames=300 presented=0 size=0x0 video_fnv32=8c1e505d audio_fnv32=76260645 audio_frames=220500 
+godot-ui frames=90 presented=0 size=0x0 video_fnv32=2087a32d audio_fnv32=5f154d69 audio_frames=66150 
 godot-audio frames=150 presented=0 size=0x0 video_fnv32=bf39ae61 audio_fnv32=f32893e0 audio_frames=110250 
 godot-http frames=60 presented=0 size=0x0 video_fnv32=0057da40 audio_fnv32=2790cc45 audio_frames=44100 
 godot-net frames=60 presented=0 size=0x0 video_fnv32=09580ee8 audio_fnv32=2790cc45 audio_frames=44100 
@@ -28,7 +28,7 @@ godot-threads frames=30 presented=0 size=0x0 video_fnv32=fd5d1fd8 audio_fnv32=c8
 godotmt-threads frames=30 presented=0 size=0x0 video_fnv32=fd5d1fd8 audio_fnv32=c88f0d05 audio_frames=22050 
 godotmt-hello2d frames=150 presented=0 size=0x0 video_fnv32=1ae03adc audio_fnv32=c3f9ea05 audio_frames=110250 
 godot2d-platformer frames=420 presented=0 size=0x0 video_fnv32=0abd7311 audio_fnv32=92402345 audio_frames=308700 
-godot2d-ui frames=90 presented=0 size=0x0 video_fnv32=dc830c6a audio_fnv32=03d5db85 audio_frames=66150 
+godot2d-ui frames=90 presented=0 size=0x0 video_fnv32=2087a32d audio_fnv32=5f154d69 audio_frames=66150 
 mttest frames=3 presented=3 size=64x64 video_fnv32=e6379dc5 audio_fnv32=811c9dc5 audio_frames=0 
 godot2d-mods frames=60 presented=0 size=0x0 video_fnv32=3aa96280 audio_fnv32=2790cc45 audio_frames=44100 
 godot2d-nomods frames=30 presented=0 size=0x0 video_fnv32=ab896923 audio_fnv32=c88f0d05 audio_frames=22050 

@@ -204,8 +204,8 @@ A Godot game on gasm is `godot.wasm` plus its `.pck`:
 ### A smaller engine
 
 `godot-2d.wasm` is the same engine without 3D (no 3D nodes, physics,
-navigation, XR, glTF, CSG, GridMap): 26.4 MB instead of 32.1 MB, 6.7 MB
-gzipped instead of 8.1 MB. 2D games run on it unchanged; a pack that uses a 3D
+navigation, XR, glTF, CSG, GridMap): 22.1 MB instead of 26.8 MB, 6.5 MB
+gzipped instead of 7.8 MB. 2D games run on it unchanged; a pack that uses a 3D
 class fails to load it. `make godot` builds both (the 2D one in its own tree,
 `tools/godot-src-2d`); the release bundles and the web player ship both, and
 the player runs the 2D examples on the small one.
@@ -256,7 +256,7 @@ then as a group task (Apple M1 Pro, in a window):
 | 8 | 316 ms | 63 ms |
 
 In Chrome on the same machine: 303 ms on the main thread, 51 ms on eight
-workers. The threaded engine is about as large (31.5 MB, 8.1 MB gzipped).
+workers. The threaded engine is about as large (26.6 MB, 7.8 MB gzipped).
 
 ## HTTP
 

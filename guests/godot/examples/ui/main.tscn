@@ -75,9 +75,12 @@ text = "Reset"
 
 [node name="Status" type="Label" parent="Panel/Form"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
-autowrap_mode = 3
 text = "..."
+resize_font_to_fit = true
+minimum_font_size = 9
+maximum_font_size = 16
 
 [node name="Log" type="ItemList" parent="."]
 unique_name_in_owner = true

@@ -11,6 +11,11 @@ the package versions (`gasm-sdk`, `gasm-host`, `@emdzej/gasm-host`).
 Guests:
 - Godot 4.8 (was 4.7.2): `godot.wasm`, `godot-2d.wasm` and `godot-mt.wasm` load packs
   exported with the 4.8 editor; export with 4.8 (packs from a newer engine are refused).
+  The engines are smaller: `godot.wasm` 26.8 MB (was 32.1), `godot-2d.wasm` 22.1 MB
+  (26.4), `godot-mt.wasm` 26.6 MB (31.5). 4.8's additions that reach the Compatibility
+  renderer work on gasm: the 3D example has a `Decal` and a `Trail3D`, the UI example
+  theme sounds on its buttons (mixed by the gasm audio driver, so they are in the audio
+  hash) and a `Label` with `resize_font_to_fit`.
 
 C SDK:
 - `gasm_add_game` links with `--no-wasm-opt`: clang otherwise runs any `wasm-opt` on

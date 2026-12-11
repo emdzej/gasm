@@ -25,8 +25,8 @@ cases (the same hashes on wasmtime JIT, AOT and V8) and demos on the website.
 |---|---|
 | [`examples/hello2d`](examples/hello2d) | GDScript, drawing, an imported SVG texture, text, input actions |
 | [`examples/platformer`](examples/platformer) | 2D physics (`CharacterBody2D`, static bodies), `Area2D` signals, a following camera, gamepad |
-| [`examples/scene3d`](examples/scene3d) | 3D in the Compatibility renderer: procedural sky, fog, a shadowed sun, PBR materials, a custom shader (`stripes.gdshader`, with a `varying`), 3D physics |
-| [`examples/ui`](examples/ui) | Controls (`LineEdit`, `CheckBox`, `HSlider`, `OptionButton`, `ItemList`), text input, saves with `ConfigFile` in `user://` |
+| [`examples/scene3d`](examples/scene3d) | 3D in the Compatibility renderer: procedural sky, fog, a shadowed sun, PBR materials, a custom shader (`stripes.gdshader`, with a `varying`), 3D physics, a `Decal` and a `Trail3D` (both new to the Compatibility renderer in 4.8) |
+| [`examples/ui`](examples/ui) | Controls (`LineEdit`, `CheckBox`, `HSlider`, `OptionButton`, `ItemList`), text input, saves with `ConfigFile` in `user://`, theme sounds on buttons and a label that shrinks its font to fit (Godot 4.8) |
 | [`examples/audio`](examples/audio) | `AudioStreamGenerator` synthesis, a WAV built in code, a reverb bus, the spectrum analyzer |
 | [`examples/http`](examples/http) | `HTTPRequest` GETs and a POST on gasm:fetch (against `scripts/fetch-server.mjs`; replayed in the determinism suite) |
 | [`examples/mods`](examples/mods), [`examples/modpack`](examples/modpack) | Mods: the game loads every pack from `--mods <dir>` (`Gasm.get_mods()`, `load_resource_pack`); the mod replaces a settings file and adds a scene |
@@ -34,8 +34,8 @@ cases (the same hashes on wasmtime JIT, AOT and V8) and demos on the website.
 | [`examples/net`](examples/net) | Multiplayer: `WebSocketPeer` on gasm:net in a `gasm-relay` room, a square per player (`--allow-net --param relay=ws://host:9000/room`) |
 
 `make godot` builds the engine (`build/godot.wasm`), the smaller engine without
-3D for 2D games (`build/godot-2d.wasm`: 26.4 MB, 6.7 MB gzipped, against 32.1 /
-8.1 MB) and exports the examples (`build/godot/*.pck`). `make godot-custom
+3D for 2D games (`build/godot-2d.wasm`: 22.1 MB, 6.5 MB gzipped, against 26.8 /
+7.8 MB) and exports the examples (`build/godot/*.pck`). `make godot-custom
 GODOT_PROFILE=game.gdbuild` builds a game's own engine from a Godot build
 profile.
 

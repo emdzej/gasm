@@ -1,6 +1,7 @@
 extends Control
 # A settings form saved with ConfigFile to user://settings.cfg (on gasm: a
-# gasm:storage key, so it survives restarts natively and in the browser).
+# gasm:storage key, so it survives restarts natively and in the browser). Buttons click
+# through theme sounds and the status line shrinks its font to fit (both Godot 4.8).
 
 const PATH := "user://settings.cfg"
 @onready var name_edit: LineEdit = %Name
@@ -11,6 +12,11 @@ const PATH := "user://settings.cfg"
 @onready var status: Label = %Status
 
 func _ready() -> void:
+	# theme sounds (4.8): the theme's Button type covers CheckBox and OptionButton too
+	var th := Theme.new()
+	th.set_sound("pressed_sound", "Button", tone(880.0, 60))
+	th.set_sound("hover_sound", "Button", tone(1760.0, 15))
+	theme = th
 	for d in ["Easy", "Normal", "Hard"]:
 		difficulty.add_item(d)
 	%Save.pressed.connect(save)
@@ -58,3 +64,18 @@ func reset() -> void:
 	log_list.add_item("Settings removed")
 	status.text = "Removed %s" % PATH
 	print("ui: removed")
+
+# a short decaying sine, made in code (no audio file to import)
+func tone(freq: float, ms: int) -> AudioStreamWAV:
+	var rate := 22050
+	var n := rate * ms / 1000
+	var data := PackedByteArray()
+	data.resize(n * 2)
+	for i in n:
+		var env := 1.0 - float(i) / n
+		data.encode_s16(i * 2, int(sin(TAU * freq * i / rate) * env * env * 9000.0))
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	w.mix_rate = rate
+	w.data = data
+	return w
