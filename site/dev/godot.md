@@ -1,6 +1,6 @@
 # Godot games on gasm
 
-[Godot](https://godotengine.org) 4.7 runs on gasm. The engine is one module,
+[Godot](https://godotengine.org) 4.8 runs on gasm. The engine is one module,
 `godot.wasm`; a game is the `.pck` the Godot editor exports. The same pair runs
 in `gasm-run`'s window, in the browser player and headless, with Godot's
 **Compatibility renderer** on [`gasm:gl`](/dev/graphics#gasm-gl-opengl-es-3-0)
@@ -17,8 +17,8 @@ are playable on the [demos page](/demos/#godot).
 
 ## 1. Set up the project
 
-Use the **Godot 4.7** editor, the engine module's version (packs from newer
-versions are refused; older 4.x packs may load, but export with 4.7 to be sure). In Project Settings:
+Use the **Godot 4.8** editor, the engine module's version (packs from newer
+versions are refused; older 4.x packs may load, but export with 4.8 to be sure). In Project Settings:
 
 | Setting | Value | Why |
 |---|---|---|
@@ -482,12 +482,12 @@ What's planned is on the [roadmap](/docs/roadmap#godot).
 |---|---|
 | `godot: setup failed (is game.pck an asset?)` | pass the pack: `--asset game.pck=...` (or `--param pck=<name>`) |
 | looks different from the editor (lighting, glow, shadows) | the project uses Forward+ or Mobile, and gasm runs it with Compatibility: switch the project to `gl_compatibility` to see in the editor what players get |
-| `Pack created with a newer version of the engine` | export with the Godot 4.7 editor |
+| `Pack created with a newer version of the engine` | export with the Godot 4.8 editor |
 | `user://` file missing after a restart | it wasn't closed; or its path is over 128 bytes encoded; or the run was headless without `--storage-dir` |
 | hashes differ between two runs | something reads real time or OS randomness outside Godot's APIs, or one run had `--screenshot` |
 
 ## The engine module
 
-`make godot` builds `build/godot.wasm` from the Godot 4.7.2 source with gasm's
+`make godot` builds `build/godot.wasm` from the Godot 4.8 source with gasm's
 platform and exports the examples. How the platform is built (and what each file
 does): [guests/godot](https://github.com/emdzej/gasm/blob/main/guests/godot/README.md).

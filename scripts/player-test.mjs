@@ -103,7 +103,16 @@ try {
   }
   // gasm.set_fullscreen: F asks (a key press: the browser's user activation), the stage goes
   // fullscreen and is_fullscreen says so; leaving it from outside (Esc) reaches the game too
-  for (const mode of ['', '&worker']) {
+  // Headless Chrome 159 refuses every requestFullscreen ("not granted"), even straight
+  // from a key handler: probe first and skip, as for WebGPU
+  await send('Page.navigate', { url: `${BASE}?nosplash` });
+  await sleep(1000);
+  await evaluate(`window.__fs = new Promise((r) => addEventListener('keydown', () => document.documentElement.requestFullscreen().then(() => document.exitFullscreen()).then(() => r('ok'), (e) => r(e.message)), { once: true })), true`);
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', code: 'KeyF', key: 'f', windowsVirtualKeyCode: 70, text: 'f' });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', code: 'KeyF', key: 'f', windowsVirtualKeyCode: 70 });
+  const fsProbe = await evaluate(`window.__fs`);
+  if (fsProbe !== 'ok') console.log(`SKIP  inputtest: fullscreen (this Chrome refuses it from a key press: ${fsProbe})`);
+  for (const mode of fsProbe === 'ok' ? ['', '&worker'] : []) {
     logs.length = 0;
     await send('Page.navigate', { url: `${BASE}?game=inputtest.wasm&autostart&nosplash${mode}` });
     await running();

@@ -429,15 +429,6 @@ diff --color -ruN a/modules/websocket/register_types.cpp b/modules/websocket/reg
  #else
  		WSLPeer::initialize();
  #endif
-@@ -85,7 +89,7 @@
- 	if (p_level != MODULE_INITIALIZATION_LEVEL_CORE) {
- 		return;
- 	}
--#ifndef WEB_ENABLED
-+#if !defined(WEB_ENABLED) && !defined(GASM_ENABLED)
- 	WSLPeer::deinitialize();
- #endif
- }
 diff --color -ruN a/modules/websocket/remote_debugger_peer_websocket.cpp b/modules/websocket/remote_debugger_peer_websocket.cpp
 --- a/modules/websocket/remote_debugger_peer_websocket.cpp	2026-10-05 16:01:23
 +++ b/modules/websocket/remote_debugger_peer_websocket.cpp	2026-10-05 16:01:23

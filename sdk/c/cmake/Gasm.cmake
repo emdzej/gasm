@@ -83,7 +83,9 @@ function(gasm_add_game target)
   set_target_properties(${target} PROPERTIES SUFFIX ".wasm")
   target_include_directories(${target} PRIVATE "${GASM_INCLUDE_DIR}" "${GASM_SDK_INCLUDE_DIR}")
   target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions>)
-  target_link_options(${target} PRIVATE -mexec-model=reactor)
+  # --no-wasm-opt: clang would otherwise run a wasm-opt found on PATH after the link,
+  # which can strip the names the loop helper's Asyncify removelist needs
+  target_link_options(${target} PRIVATE -mexec-model=reactor --no-wasm-opt)
   target_link_libraries(${target} PRIVATE m)
   if(loop)
     if(GASM_LOOP_STACK_SIZE)

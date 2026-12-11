@@ -77,7 +77,7 @@ with `gasm:gl` it isn't needed.
   (Godot on gasm converts them for you).
 
 Examples: [gltest](https://github.com/emdzej/gasm/blob/main/guests/gltest/main.c),
-and Godot 4.7, whose Compatibility renderer runs on it
+and Godot 4.8, whose Compatibility renderer runs on it
 ([Godot games on gasm](/dev/godot)).
 Details: [Writing games, OpenGL ES 3](/dev/games#opengl-es-3) and the
 [ABI](/docs/abi#gasm-gl-optional-opengl-es-3-0).

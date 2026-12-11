@@ -1,6 +1,6 @@
 # Godot on gasm
 
-[Godot](https://godotengine.org) 4.7 with a gasm platform: Godot games exported
+[Godot](https://godotengine.org) 4.8 with a gasm platform: Godot games exported
 as a `.pck` run on every gasm runner (native window, browser, headless), with
 the **Compatibility renderer** on `gasm:gl` (OpenGL ES 3, WebGL 2 rules:
 WebGL 2 in browsers, ANGLE natively). One engine module, `godot.wasm`, runs any
@@ -41,7 +41,7 @@ profile.
 
 ## Exporting your game
 
-1. In Godot 4.7, set the project's renderer to **Compatibility**
+1. In Godot 4.8, set the project's renderer to **Compatibility**
    (`rendering/renderer/rendering_method="gl_compatibility"`).
 2. Export a **pack** (Project > Export > *any desktop preset* > Export PCK/ZIP,
    or `godot --headless --export-pack <preset> game.pck`). No export templates
@@ -96,7 +96,7 @@ scenes get random node ids at export).
 
 ## How it's built
 
-`scripts/fetch-godot.sh` puts the Godot 4.7.2 source in `tools/godot-src`
+`scripts/fetch-godot.sh` puts the Godot 4.8 source in `tools/godot-src`
 (pinned), applies [`godot.patch`](godot.patch) (Godot's WebGL code paths in
 `drivers/gles3` also for gasm; no `HTTPClientTCP`) and copies [`platform/gasm`](platform/gasm) in.
 The platform (MIT, like Godot):

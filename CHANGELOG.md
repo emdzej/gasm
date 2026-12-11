@@ -6,6 +6,17 @@ embedders. The ABI version is still 0: additions keep it (see
 guests can probe for newer imports with `gasm.has`. Versions are the git tags and
 the package versions (`gasm-sdk`, `gasm-host`, `@emdzej/gasm-host`).
 
+## Unreleased
+
+Guests:
+- Godot 4.8 (was 4.7.2): `godot.wasm`, `godot-2d.wasm` and `godot-mt.wasm` load packs
+  exported with the 4.8 editor; export with 4.8 (packs from a newer engine are refused).
+
+C SDK:
+- `gasm_add_game` links with `--no-wasm-opt`: clang otherwise runs any `wasm-opt` on
+  `PATH` after the link (Homebrew's binaryen), which strips the names the loop helper's
+  Asyncify removelist needs, so games with their own main loop or threads trapped.
+
 ## 0.16.1 (2026-11-03)
 
 Runners:

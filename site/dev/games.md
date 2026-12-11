@@ -525,8 +525,11 @@ The [C/C++ SDK](/dev/packages#for-game-authors) (release asset
 `gasm_add_game(mygame main.c)`.
 
 `-mexec-model=reactor` is required with libc (it produces `_initialize`
-instead of `main`) and belongs on the link step only. Export the entry points
-with `GASM_EXPORT("gasm_init")` and friends; see
+instead of `main`) and belongs on the link step only. With `-O`, clang also runs
+any `wasm-opt` it finds on `PATH` after linking (Homebrew installs one), which
+strips the function names; add `--no-wasm-opt` to the link if you run Asyncify
+yourself (the loop helper does), so its removelist still finds `gasm_loop_frame`.
+Export the entry points with `GASM_EXPORT("gasm_init")` and friends; see
 [`guests/test-pattern/main.c`](https://github.com/emdzej/gasm/blob/main/guests/test-pattern/main.c).
 With C++, add `-fno-exceptions`. Zig (`wasm32-freestanding`) should work the
 same way but hasn't been tried here.
@@ -831,7 +834,7 @@ audio recording, camera.
 
 ### Godot
 
-Godot 4.7 games run on gasm with the Compatibility renderer: the engine is one
+Godot 4.8 games run on gasm with the Compatibility renderer: the engine is one
 module (`godot.wasm`), the game is a `.pck` exported by the Godot editor and
 given as the asset `game.pck`:
 

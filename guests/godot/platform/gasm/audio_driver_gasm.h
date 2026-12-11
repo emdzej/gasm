@@ -4,7 +4,7 @@
 /* Godot on gasm (https://gasm.emdzej.pl): MIT, like Godot.                */
 #pragma once
 
-#include "servers/audio/audio_server.h"
+#include "servers/audio/audio_driver.h"
 
 // Mixes the audio of each gasm frame (gasm_audio_push), from the frame loop: as much as
 // time has passed (gasm_time_ms), so the sound keeps up when the game runs below its rate.

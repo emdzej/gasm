@@ -103,7 +103,7 @@ def configure(env):
     # setjmp/longjmp (libpng, FreeType) on wasm exceptions, which every gasm runner has
     sjlj = ["-mllvm", "-wasm-enable-sjlj", "-mllvm", "-wasm-use-legacy-eh=false"]
     env.Append(CCFLAGS=target + sjlj + ["-fno-exceptions", "-D_WASI_EMULATED_SIGNAL", "-D_WASI_EMULATED_PROCESS_CLOCKS", "-D_WASI_EMULATED_MMAN"])
-    env.Append(LINKFLAGS=target + ["-mexec-model=reactor", "-Wl,-z,stack-size=8388608", "-Wl,--export-if-defined=gasm_title"])
+    env.Append(LINKFLAGS=target + ["-mexec-model=reactor", "--no-wasm-opt", "-Wl,-z,stack-size=8388608", "-Wl,--export-if-defined=gasm_title"])
     if env["threads"]:
         # the memory every thread's instance shares: imported, with a declared maximum (4 GiB)
         env.Append(LINKFLAGS=["-Wl,--import-memory,--export-memory,--shared-memory,--max-memory=4294967296"])

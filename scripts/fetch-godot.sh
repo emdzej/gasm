@@ -8,8 +8,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/lib.sh
-VERSION=4.7.2-stable
-SRC_SHA=a18ce0ccec3ecc40b0dd6c4f5132ca934e9fb7c2979717940ff32aee1eb35481
+VERSION=4.8-stable
+SRC_SHA=c2686fa37cee39830d25424722d9d17a2c942e062efab5792cc0faeae43303d4
 SCONS=4.11.1
 SCONS_URL=https://files.pythonhosted.org/packages/8e/43/d6285848e893c19682c06e92679dc1a07d37ff7ea148747b1df681ec496c/scons-$SCONS-py3-none-any.whl
 SCONS_SHA=454cef364348053422696e3d2ecb4fa593c96a624f955842eaaea64f95c8d11d
@@ -60,9 +60,10 @@ fi
 
 # ---- the editor, for importing and exporting projects ----
 case "$(uname -s)-$(uname -m)" in
-  Darwin-*)      ED=macos.universal ED_SHA=c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e ;;
-  Linux-x86_64)  ED=linux.x86_64    ED_SHA=cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4 ;;
-  Linux-aarch64) ED=linux.arm64     ED_SHA=5dd0d86405cf7e8adf79fb6377b38ba682a2846cb378ffe5364f38c01ad29b9d ;;
+  Darwin-arm64)  ED=macos.arm64     ED_SHA=dfeed8673bc0795672fd895cec7ec0b0a7fe11185b1bff75cfe9883af6f1868a ;;
+  Darwin-x86_64) ED=macos.x86_64    ED_SHA=257f25b6b488a922db01ada7bb417284d77b8655cde27bb7f52a2835db39fdde ;;
+  Linux-x86_64)  ED=linux.x86_64    ED_SHA=df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893 ;;
+  Linux-aarch64) ED=linux.arm64     ED_SHA=0d9b5588338eec74d190e0b48f2c5667a67dbfc6571be2ef1372a1363fdda8eb ;;
   *) echo "fetch-godot.sh: no Godot editor for $(uname -s)-$(uname -m)" >&2; exit 1 ;;
 esac
 if [ ! -f tools/godot-editor/.version ] || [ "$(cat tools/godot-editor/.version)" != "$VERSION-$ED" ]; then

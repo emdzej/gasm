@@ -30,7 +30,10 @@ RUST_SRC := $(shell find guests/gasm sdk/glow $(addprefix guests/,$(RUST_GAMES))
 WASI_SDK ?= $(CURDIR)/tools/wasi-sdk
 CC       := $(WASI_SDK)/bin/clang
 TARGET   := --target=wasm32-wasip1
-REACTOR  := -mexec-model=reactor
+# --no-wasm-opt: with -O, clang's wasm driver runs any wasm-opt on PATH after the link
+# (Homebrew's strips the name section, so Asyncify's removelists match nothing and
+# threaded guests trap); guests get our pinned wasm-opt only, the same on every host
+REACTOR  := -mexec-model=reactor --no-wasm-opt
 OPT      := -O2 -DNDEBUG
 # the compiler: a real prerequisite, so a toolchain update rebuilds what it compiled
 CLANG    := $(WASI_SDK)/bin/clang
@@ -145,7 +148,7 @@ SCUMMVM_SRCS := $(wildcard guests/scummvm/backend/*) sdk/c/src/gasm_loop.c sdk/c
 SCUMMVM_ENV  := CXX="$(WASI_SDK)/bin/clang++ --target=wasm32-wasip1 --sysroot=$(WASI_SDK)/share/wasi-sysroot" \
   CC="$(WASI_SDK)/bin/clang --target=wasm32-wasip1 --sysroot=$(WASI_SDK)/share/wasi-sysroot" \
   AR="$(WASI_SDK)/bin/llvm-ar" RANLIB="$(WASI_SDK)/bin/llvm-ranlib" STRIP="$(WASI_SDK)/bin/llvm-strip" \
-  CXXFLAGS="-I$(CURDIR)/spec -fno-exceptions -DGASM_LOOP_STACK_SIZE=4194304" LDFLAGS="-mexec-model=reactor -Wl,-z,stack-size=8388608 -Wl,--wrap=exit"
+  CXXFLAGS="-I$(CURDIR)/spec -fno-exceptions -DGASM_LOOP_STACK_SIZE=4194304" LDFLAGS="-mexec-model=reactor --no-wasm-opt -Wl,-z,stack-size=8388608 -Wl,--wrap=exit"
 
 scummvm: $(BUILD)/scummvm.wasm
 

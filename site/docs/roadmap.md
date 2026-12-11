@@ -22,7 +22,7 @@ cooperative threads in C, POSIX, SDL 3 and Rust, and real threads
 ([design/threads.md](https://github.com/emdzej/gasm/blob/main/design/threads.md)),
 `gasm:gl` on every runner
 ([design/gasm-gl.md](https://github.com/emdzej/gasm/blob/main/design/gasm-gl.md)),
-Godot 4.7 ([guests/godot](https://github.com/emdzej/gasm/blob/main/guests/godot/README.md)),
+Godot 4.8 ([guests/godot](https://github.com/emdzej/gasm/blob/main/guests/godot/README.md)),
 HTTP requests (`gasm:fetch`,
 [design/fetch.md](https://github.com/emdzej/gasm/blob/main/design/fetch.md)),
 the splash screen, OpenGL ES through SDL 3, a guest memory limit, and since
@@ -124,7 +124,7 @@ What works is in the [ScummVM README](https://github.com/emdzej/gasm/blob/main/g
 
 ### Godot
 
-Godot 4.7 runs (Compatibility renderer, GDScript, 2D and 3D physics, audio,
+Godot 4.8 runs (Compatibility renderer, GDScript, 2D and 3D physics, audio,
 input, saves: [guests/godot](https://github.com/emdzej/gasm/blob/main/guests/godot/README.md)).
 Left over:
 

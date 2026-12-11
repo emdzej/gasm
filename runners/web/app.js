@@ -49,7 +49,7 @@ for (const [id, g] of Object.entries(GODOT_GAMES)) GAMES[id] = g.label;
 const CONTENT = {
   'nes.wasm': { ext: '.nes', asset: 'rom', preferred: 'bladebuster', known: [] },
   'doom.wasm': { ext: '.wad', asset: 'wad', preferred: 'doom1.wad', known: ['doom1.wad'] },
-  // any Godot 4.7 game exported as a pack (Compatibility renderer): open or drop a .pck
+  // any Godot 4.8 game exported as a pack (Compatibility renderer): open or drop a .pck
   'godot.wasm': { ext: '.pck', asset: 'game.pck', preferred: '', known: [] },
 };
 // Games that take a folder of files: without "open folder..." they get a default set

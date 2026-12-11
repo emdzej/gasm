@@ -446,7 +446,7 @@ is disconnected instead of buffering everyone's traffic.
 
 ### Godot games
 
-Godot 4.7 games come as a `.pck` and run on the Godot engine module
+Godot 4.8 games come as a `.pck` and run on the Godot engine module
 (`games/godot.wasm` in the release bundles):
 
 ```sh
