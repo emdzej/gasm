@@ -20,11 +20,12 @@ download() {
   sha256_ok "$2" "$3"
 }
 
-# Windows CI images have no unzip: Python's zipfile stands in for the forms the
+# Windows CI images have no unzip: 7-Zip (on those images; it also reads the SCUMM
+# demos' "imploded" members), else Python's zipfile, stands in for the forms the
 # scripts use (unzip [-q] [-o] [-j] <zip> [members...] [-d dir]; -o is the only mode).
 if ! command -v unzip >/dev/null 2>&1; then
   unzip() {
-    local junk=0 zip="" dest="." py
+    local junk=0 zip="" dest="." py sz
     local members=()
     while [ $# -gt 0 ]; do
       case "$1" in
@@ -35,7 +36,13 @@ if ! command -v unzip >/dev/null 2>&1; then
       esac
       shift
     done
-    py=$(command -v python3 || command -v python) || { echo "unzip: neither unzip nor python found" >&2; return 1; }
+    sz=$(command -v 7z || command -v 7zz || { [ -x "/c/Program Files/7-Zip/7z.exe" ] && echo "/c/Program Files/7-Zip/7z.exe"; }) || sz=""
+    if [ -n "$sz" ]; then
+      if command -v cygpath >/dev/null 2>&1; then zip=$(cygpath -w "$zip"); dest=$(cygpath -w "$dest"); fi
+      "$sz" "$([ "$junk" = 1 ] && echo e || echo x)" -y -bso0 -bsp0 "-o$dest" "$zip" ${members[@]+"${members[@]}"}
+      return
+    fi
+    py=$(command -v python3 || command -v python) || { echo "unzip: no unzip, 7-Zip or python found" >&2; return 1; }
     "$py" -I -c '
 import os, shutil, sys, zipfile
 junk, path, dest, members = sys.argv[1] == "1", sys.argv[2], sys.argv[3], sys.argv[4:]

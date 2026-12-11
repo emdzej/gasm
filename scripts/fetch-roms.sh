@@ -76,7 +76,9 @@ scumm_demo() { # <name> <sha256 of the zip>
   echo "fetching SCUMM demo $1"
   tmp=$(mktemp -d)
   download "https://downloads.scummvm.org/frs/demos/scumm/$1.zip" "$tmp/d.zip" "$2"
-  mkdir -p "roms/scumm/$1.part" && unzip -q -o "$tmp/d.zip" -d "roms/scumm/$1.part" && chmod -R u+rwX,go+rX "roms/scumm/$1.part"
+  mkdir -p "roms/scumm/$1.part"
+  unzip -q -o "$tmp/d.zip" -d "roms/scumm/$1.part"
+  chmod -R u+rwX,go+rX "roms/scumm/$1.part"
   mv "roms/scumm/$1.part" "roms/scumm/$1"
   rm -rf "$tmp"
 }
@@ -103,7 +105,9 @@ if want drascula; then
     echo "fetching Drascula"
     tmp=$(mktemp -d)
     download "$DRASCULA/drascula-1.0.zip" "$tmp/d.zip" b731f6cb5a22ba8b4c3b3362f570b9a10a67b6cb0b395394b19a94b36e4e42de
-    mkdir -p roms/drascula/game && unzip -q -o "$tmp/d.zip" -d roms/drascula/game && chmod -R u+rwX,go+rX roms/drascula/game
+    mkdir -p roms/drascula/game
+    unzip -q -o "$tmp/d.zip" -d roms/drascula/game
+    chmod -R u+rwX,go+rX roms/drascula/game
     rm -rf "$tmp"
   fi
   drascula_audio drascula-audio-2.0.zip ogg c15b9423e07b4110aa8af3f950b2000f5bbbaf3662b97562a14342c2372b4445 \
